@@ -255,8 +255,9 @@ jobs:
         make download -j4 V=s
         find dl -size -1024c -exec ls -l {} \;
         find dl -size -1024c -exec rm -f {} \;
-    - name: Fix glib2-gobject missing libffi dependency
+    - name: 排查并移除拉取Fix glib2-gobject missing libffi dependency
       run: |
+        cd openwrt
         sed -i 's/DEPENDS:=+glib2/DEPENDS:=+glib2 +libffi/g' feeds/packages/libs/glib2/Makefile
     - name: 查看 openwrt 目录
       run: ls -la openwrt/
